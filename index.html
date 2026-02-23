@@ -1,0 +1,560 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Murasoli B · engineering portfolio</title>
+    <!-- Font Awesome 6 (free) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <!-- AOS (animate on scroll) -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <!-- Google Font: Inter + Poppins for headings -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300..700&family=Poppins:wght@500;600;700&display=swap" rel="stylesheet">
+    <style>
+        /* RESET & GLOBAL */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        html {
+            scroll-behavior: smooth;
+        }
+        body {
+            font-family: "Inter", sans-serif;
+            background: #f0f5fa;
+            color: #13294b;
+            line-height: 1.5;
+            overflow-x: hidden;
+        }
+        /* custom scrollbar */
+        ::-webkit-scrollbar { width: 10px; }
+        ::-webkit-scrollbar-track { background: #e0ecf5; }
+        ::-webkit-scrollbar-thumb { background: #1e4a7a; border-radius: 10px; }
+        ::-webkit-scrollbar-thumb:hover { background: #0b3557; }
+
+        /* variables */
+        :root {
+            --primary: #0a3b5e;
+            --primary-light: #286f9e;
+            --accent: #37b2a0;
+            --bg-light: #ffffff;
+            --bg-offwhite: #f8fcff;
+            --text-dark: #13294b;
+            --text-soft: #2c405c;
+            --shadow-sm: 0 10px 30px -15px rgba(2,48,71,0.2);
+            --shadow-hover: 0 30px 40px -20px rgba(6,60,94,0.3);
+            --gradient-1: linear-gradient(135deg, #f0fbff 0%, #e6f2fa 100%);
+            --gradient-card: linear-gradient(145deg, #ffffff, #f5faff);
+        }
+        .container {
+            max-width: 1300px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+        /* navigation */
+        .navbar {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background: rgba(255,255,255,0.75);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(55, 130, 190, 0.15);
+            padding: 0.8rem 0;
+        }
+        .nav-container {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+        }
+        .logo {
+            font-family: "Poppins", sans-serif;
+            font-weight: 700;
+            font-size: 1.8rem;
+            background: linear-gradient(145deg, #0a3b5e, #1b6996);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            letter-spacing: -0.5px;
+        }
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+        }
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text-dark);
+            font-weight: 500;
+            transition: 0.2s;
+            border-bottom: 2px solid transparent;
+            padding-bottom: 4px;
+        }
+        .nav-links a:hover {
+            color: var(--primary-light);
+            border-bottom-color: var(--accent);
+        }
+        /* hero section */
+        .hero {
+            min-height: 85vh;
+            display: flex;
+            align-items: center;
+            position: relative;
+            isolation: isolate;
+            background: var(--gradient-1);
+            overflow: hidden;
+        }
+        .hero-bg-shape {
+            position: absolute;
+            width: 60vmax;
+            height: 60vmax;
+            border-radius: 50%;
+            background: radial-gradient(circle at 30% 30%, rgba(55,178,160,0.15), transparent 70%);
+            top: -20%;
+            right: -10%;
+            z-index: -1;
+        }
+        .hero-bg-shape2 {
+            left: -5%;
+            bottom: -10%;
+            width: 40vmax;
+            height: 40vmax;
+            background: radial-gradient(circle, rgba(10,59,94,0.08), transparent 70%);
+            position: absolute;
+            border-radius: 50%;
+            z-index: -1;
+        }
+        .hero-grid {
+            display: grid;
+            grid-template-columns: 1.2fr 0.8fr;
+            align-items: center;
+            gap: 3rem;
+        }
+        .hero-name {
+            font-family: "Poppins", sans-serif;
+            font-size: clamp(2.8rem, 8vw, 5rem);
+            font-weight: 700;
+            line-height: 1.1;
+            background: linear-gradient(145deg, #0b3d5e, #1c658b);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 0.5rem;
+        }
+        .hero-tagline {
+            font-size: 1.3rem;
+            color: #2b506e;
+            margin-bottom: 1.5rem;
+            border-left: 5px solid var(--accent);
+            padding-left: 1.2rem;
+        }
+        .hero-desc {
+            font-size: 1.1rem;
+            color: #1c3b53;
+            max-width: 550px;
+        }
+        .hero-cta {
+            margin-top: 2.5rem;
+            display: flex;
+            gap: 1.2rem;
+            flex-wrap: wrap;
+        }
+        .btn {
+            padding: 0.9rem 2.2rem;
+            border-radius: 60px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.7rem;
+            border: none;
+            cursor: pointer;
+        }
+        .btn-primary {
+            background: #0a3b5e;
+            color: white;
+            box-shadow: 0 12px 20px -12px #0a3b5e;
+        }
+        .btn-primary:hover {
+            background: #145a83;
+            transform: translateY(-4px);
+            box-shadow: 0 22px 25px -14px #0a3b5e;
+        }
+        .btn-outline {
+            background: transparent;
+            border: 2px solid #0a3b5e;
+            color: #0a3b5e;
+        }
+        .btn-outline:hover {
+            background: #0a3b5e;
+            color: white;
+            transform: translateY(-4px);
+        }
+        .hero-stats {
+            display: flex;
+            gap: 2rem;
+            margin-top: 2.5rem;
+        }
+        .stat-item {
+            text-align: center;
+        }
+        .stat-number {
+            font-size: 2.2rem;
+            font-weight: 700;
+            color: var(--primary);
+        }
+        .stat-label {
+            text-transform: uppercase;
+            font-size: 0.8rem;
+            letter-spacing: 1px;
+            color: #2f577b;
+        }
+        /* card general */
+        .section-title {
+            font-family: "Poppins", sans-serif;
+            font-size: 2.5rem;
+            font-weight: 600;
+            color: #0a2a41;
+            margin: 3rem 0 1.5rem;
+            position: relative;
+        }
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 0;
+            width: 80px;
+            height: 4px;
+            background: var(--accent);
+            border-radius: 4px;
+        }
+        .card-modern {
+            background: rgba(255,255,255,0.8);
+            backdrop-filter: blur(4px);
+            border-radius: 2rem;
+            padding: 2rem;
+            box-shadow: var(--shadow-sm);
+            transition: all 0.3s cubic-bezier(0.25,0.46,0.45,0.94);
+            border: 1px solid rgba(255,255,255,0.7);
+            height: 100%;
+        }
+        .card-modern:hover {
+            transform: translateY(-8px) scale(1.01);
+            box-shadow: var(--shadow-hover);
+            background: white;
+            border-color: var(--accent);
+        }
+        .grid-2 {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 2rem;
+        }
+        .grid-3 {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+        }
+        .skill-tag {
+            background: #e3f0f8;
+            color: #13456b;
+            padding: 0.3rem 1.2rem;
+            border-radius: 40px;
+            font-size: 0.9rem;
+            font-weight: 500;
+            display: inline-block;
+            margin: 0.2rem;
+            transition: 0.2s;
+            border: 1px solid transparent;
+        }
+        .skill-tag:hover {
+            background: #cde5fd;
+            border-color: var(--primary-light);
+            transform: scale(1.02);
+        }
+        .list-icon {
+            list-style: none;
+        }
+        .list-icon li {
+            margin-bottom: 0.7rem;
+            display: flex;
+            align-items: baseline;
+            gap: 0.7rem;
+        }
+        .list-icon i {
+            color: var(--accent);
+            width: 1.4rem;
+        }
+        .project-highlight {
+            background: var(--gradient-card);
+            border-radius: 2rem;
+            padding: 2rem;
+            border-left: 6px solid var(--accent);
+        }
+        .tech-badge {
+            display: inline-block;
+            background: #ffffffd6;
+            padding: 0.2rem 1rem;
+            border-radius: 30px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: #0e4b6e;
+            margin-right: 0.4rem;
+            margin-bottom: 0.4rem;
+            box-shadow: 0 2px 5px #00000008;
+            border: 1px solid #cbe0fe;
+        }
+        .contact-card {
+            background: white;
+            border-radius: 2rem;
+            padding: 2rem;
+            text-align: center;
+            transition: 0.2s;
+        }
+        .contact-icon {
+            font-size: 2.2rem;
+            color: var(--primary);
+            margin-bottom: 1rem;
+        }
+        .footer {
+            background: #0b263b;
+            color: #bbd3e6;
+            padding: 3rem 2rem;
+            margin-top: 4rem;
+            border-radius: 3rem 3rem 0 0;
+        }
+        .footer a {
+            color: white;
+            text-decoration: none;
+        }
+        @media (max-width: 900px) {
+            .hero-grid { grid-template-columns: 1fr; }
+            .grid-2, .grid-3 { grid-template-columns: 1fr; }
+            .nav-links { display: none; } /* simplify for mobile */
+        }
+    </style>
+</head>
+<body>
+    <!-- STICKY NAVBAR -->
+    <nav class="navbar">
+        <div class="container nav-container">
+            <span class="logo">MURASOLI B</span>
+            <div class="nav-links">
+                <a href="#home">Home</a>
+                <a href="#skills">Skills</a>
+                <a href="#projects">Projects</a>
+                <a href="#experience">Experience</a>
+                <a href="#contact">Contact</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- HERO SECTION -->
+    <section id="home" class="hero">
+        <div class="hero-bg-shape"></div>
+        <div class="hero-bg-shape2"></div>
+        <div class="container hero-grid">
+            <div data-aos="fade-right" data-aos-duration="1000">
+                <h1 class="hero-name">Murasoli B</h1>
+                <div class="hero-tagline">Diploma Computer Engineering · Python & Web Developer</div>
+                <p class="hero-desc">Passionate backend engineer with hands‑on experience in Flask, databases, and full‑stack projects. Quick learner, problem solver, ready to build scalable solutions.</p>
+                <div class="hero-cta">
+                    <a href="#contact" class="btn btn-primary"><i class="fas fa-paper-plane"></i> Hire me</a>
+                </div>
+                <div class="hero-stats">
+                    <div class="stat-item">
+                        <div class="stat-number">2+</div>
+                        <div class="stat-label">Projects</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number">1</div>
+                        <div class="stat-label">Internship</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number">3</div>
+                        <div class="stat-label">Languages</div>
+                    </div>
+                </div>
+            </div>
+            <div data-aos="fade-left" data-aos-duration="1000">
+                <!-- placeholder for abstract graphic or illustration -->
+                <div style="background: rgba(255,255,255,0.4); border-radius: 3rem; padding: 2rem; backdrop-filter: blur(6px); border: 1px solid rgba(255,255,255,0.5); box-shadow: 0 20px 40px -20px #0a3b5e;">
+                    <i class="fas fa-code" style="font-size: 6rem; color: #0a3b5e; opacity: 0.6; display: block; text-align: center;"></i>
+                    <p style="text-align: center; margin-top: 1rem;"><strong>“clean code · solid logic”</strong></p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div class="container">
+        <!-- PROFILE SUMMARY CARD -->
+        <section data-aos="fade-up">
+            <div class="card-modern" style="margin: 2rem 0; background: #ecf7ff;">
+                <p style="font-size: 1.2rem;"><i class="fas fa-quote-right" style="color: var(--accent); margin-right: 0.5rem;"></i> Highly motivated diploma engineering student from <strong>CIT Sandwich Polytechnic College, Coimbatore</strong>. Developed <strong>Daily Expense Tracker</strong> (Flask, SQLite, full CRUD). Seeking internship/entry‑level role to apply backend skills and grow.</p>
+            </div>
+        </section>
+
+        <!-- SKILLS section with cards -->
+        <section id="skills">
+            <h2 class="section-title" data-aos="fade-right">Technical expertise</h2>
+            <div class="grid-2">
+                <!-- left: programming & web -->
+                <div data-aos="flip-left" data-aos-delay="100">
+                    <div class="card-modern">
+                        <h3 style="display: flex; gap:0.8rem; color: var(--primary);"><i class="fas fa-laptop-code"></i> Languages & frameworks</h3>
+                        <div style="margin: 1.2rem 0;">
+                            <span class="skill-tag">Python (intermediate)</span>
+                            <span class="skill-tag">C (basic)</span>
+                            <span class="skill-tag">Java (basic)</span>
+                            <span class="skill-tag">Flask</span>
+                            <span class="skill-tag">HTML5/CSS3</span>
+                            <span class="skill-tag">JavaScript (basics)</span>
+                        </div>
+                        <h3 style="margin-top: 1.5rem;"><i class="fas fa-database"></i> Database</h3>
+                        <div><span class="skill-tag">MySQL</span><span class="skill-tag">SQLite</span><span class="skill-tag">CRUD</span></div>
+                        <h3 style="margin-top: 1.5rem;"><i class="fas fa-tools"></i> Tools</h3>
+                        <div><span class="skill-tag">VS Code</span><span class="skill-tag">Git/GitHub</span><span class="skill-tag">Canva</span><span class="skill-tag">Linux (basic)</span></div>
+                    </div>
+                </div>
+                <!-- right: concepts, soft, languages -->
+                <div data-aos="flip-right" data-aos-delay="150">
+                    <div class="card-modern">
+                        <h3 style="color: var(--primary);"><i class="fas fa-cogs"></i> Core concepts</h3>
+                        <div><span class="skill-tag">OOP</span><span class="skill-tag">HTTP/REST</span><span class="skill-tag">Session mgmt</span><span class="skill-tag">Authentication</span><span class="skill-tag">Networking</span><span class="skill-tag">SDLC</span></div>
+                        <h3 style="margin-top: 1.5rem;"><i class="fas fa-brain"></i> Strengths</h3>
+                        <ul class="list-icon">
+                            <li><i class="fas fa-check-circle"></i> Logical thinking & debugging</li>
+                            <li><i class="fas fa-check-circle"></i> Backend integration</li>
+                            <li><i class="fas fa-check-circle"></i> Adaptability & collaboration</li>
+                        </ul>
+                        <h3 style="margin-top: 1rem;"><i class="fas fa-language"></i> Languages</h3>
+                        <ul class="list-icon">
+                            <li><i class="fas fa-flag"></i> Tamil (native)</li>
+                            <li><i class="fas fa-flag"></i> English (fluent)</li>
+                            <li><i class="fas fa-flag"></i> Telugu (conversational)</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- PROJECT + INTERNSHIP row (2col) -->
+        <section id="projects" style="margin-top: 3rem;">
+            <h2 class="section-title" data-aos="fade-right">Featured work</h2>
+            <div class="grid-2">
+                <!-- main project -->
+                <div data-aos="zoom-in-right">
+                    <div class="card-modern project-highlight">
+                        <h3 style="font-size: 1.8rem;"><i class="fas fa-wallet"></i> Daily Expense Tracker</h3>
+                        <p style="margin: 0.8rem 0;">Full‑stack finance manager: track income/expenses, category view, dashboard.</p>
+                        <div style="margin: 1rem 0;">
+                            <span class="tech-badge">Python</span><span class="tech-badge">Flask</span><span class="tech-badge">SQLite</span><span class="tech-badge">HTML/CSS</span>
+                        </div>
+                        <ul class="list-icon">
+                            <li><i class="fas fa-check-circle"></i> Complete CRUD + database design</li>
+                            <li><i class="fas fa-check-circle"></i> User-friendly interface & backend logic</li>
+                            <li><i class="fas fa-check-circle"></i> Real‑world data handling</li>
+                        </ul>
+                        <p style="margin-top: 1rem; font-style: italic;">🔹 Learning outcome: database management, problem‑solving.</p>
+                    </div>
+                </div>
+                <!-- internship card -->
+                <div data-aos="zoom-in-left">
+                    <div class="card-modern">
+                        <h3><i class="fas fa-briefcase"></i> Internship</h3>
+                        <h4 style="color: var(--primary);">Bharathi Villas Land Developer – Coimbatore</h4>
+                        <p><strong>Excel & Data Management Trainee</strong></p>
+                        <ul class="list-icon">
+                            <li><i class="fas fa-chart-line"></i> Excel for data organisation & reporting</li>
+                            <li><i class="fas fa-database"></i> Managed land/property records</li>
+                            <li><i class="fas fa-search"></i> Data accuracy & best practices</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- EDUCATION & CERTIFICATIONS & EXTRA (3 col) -->
+        <section style="margin-top: 3rem;">
+            <div class="grid-3">
+                <div data-aos="fade-up" data-aos-delay="50">
+                    <div class="card-modern">
+                        <h3><i class="fas fa-graduation-cap"></i> Education</h3>
+                        <p><strong>🎓 Diploma in Computer Engineering</strong><br>CIT Sandwich Polytechnic College, Coimbatore (pursuing)<br><small>Python, DBMS, Networks, OS, DSA</small></p>
+                        <p style="margin-top:0.8rem;"><strong>🏫 SKV International School</strong><br>Tiruvannamalai</p>
+                    </div>
+                </div>
+                <div data-aos="fade-up" data-aos-delay="100">
+                    <div class="card-modern">
+                        <h3><i class="fas fa-certificate"></i> Certifications</h3>
+                        <ul class="list-icon">
+                            <li><i class="fas fa-check-circle"></i> Python Programming</li>
+                            <li><i class="fas fa-check-circle"></i> Web Development Course</li>
+                            <li><i class="fas fa-check-circle"></i> Networking Basics</li>
+                            <li><i class="fas fa-check-circle"></i> Git & GitHub Basics</li>
+                        </ul>
+                    </div>
+                </div>
+                <div data-aos="fade-up" data-aos-delay="150">
+                    <div class="card-modern">
+                        <h3><i class="fas fa-star"></i> Extra & future</h3>
+                        <p><strong>Activities:</strong> tech workshops, self‑learning, coding projects.</p>
+                        <p><strong>🔥 Goals:</strong> deploy projects online, advanced JS, cloud.</p>
+                        <p><i class="fas fa-heart" style="color: var(--accent);"></i> Leadership · time management</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- CONTACT / let's connect -->
+        <section id="contact" style="margin: 4rem 0;">
+            <h2 class="section-title" data-aos="fade-right">Connect with me</h2>
+            <div class="grid-3">
+                <div class="contact-card" data-aos="flip-up">
+                    <i class="fas fa-phone-alt contact-icon"></i>
+                    <h4>Phone</h4>
+                    <p><a href="tel:+919342909803">+91-9342909803</a></p>
+                </div>
+                <div class="contact-card" data-aos="flip-up" data-aos-delay="100">
+                    <i class="fas fa-envelope contact-icon"></i>
+                    <h4>Email</h4>
+                    <p><a href="mailto:contact.murasoli.b@gmail.com">contact.murasoli.b</a></p>
+                </div>
+                <div class="contact-card" data-aos="flip-up" data-aos-delay="150">
+                    <i class="fab fa-github contact-icon"></i>
+                    <h4>GitHub</h4>
+                    <p><a href="https://github.com/contactmurasolib-wq" target="_blank">/contactmurasolib-wq</a></p>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <div class="container" style="text-align: center;">
+            <p style="font-size: 1.4rem; color: white;">Murasoli B</p>
+            <p><i class="fas fa-map-marker-alt"></i> Tamil Nadu, India</p>
+            <p style="margin: 1rem 0;">📄 references available upon request · open to opportunities</p>
+            <div style="margin-top: 2rem; font-size: 0.9rem;">
+                <a href="#home">Back to top</a>
+            </div>
+            <p style="margin-top: 2rem; opacity: 0.7;">© 2025 Murasoli B — professionally crafted</p>
+        </div>
+    </footer>
+
+    <!-- AOS init -->
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+        AOS.init({
+            duration: 900,
+            once: true,
+            offset: 30,
+            easing: 'ease-out-sine'
+        });
+    </script>
+    <!-- optional smooth behavior (already set) -->
+</body>
+</html>
